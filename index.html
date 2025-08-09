@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💻 Hacker Alert!</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 red, -2px 0 cyan; }
+            20% { text-shadow: -2px 0 red, 2px 0 cyan; }
+            40% { text-shadow: 2px 0 red, -2px 0 cyan; }
+            60% { text-shadow: -2px 0 red, 2px 0 cyan; }
+            80% { text-shadow: 2px 0 red, -2px 0 cyan; }
+            100% { text-shadow: -2px 0 red, 2px 0 cyan; }
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(0, 255, 0, 0.05) 0px,
+                rgba(0, 255, 0, 0.05) 2px,
+                transparent 2px,
+                transparent 4px
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 5px #0f0; }
+            50% { text-shadow: 0 0 15px #0f0; }
+        }
+
+        /* Shake animation */
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-2px, 2px); }
+            50% { transform: translate(2px, -2px); }
+            75% { transform: translate(-2px, -2px); }
+        }
+
+        body {
+            background: url('https://t3.ftcdn.net/jpg/02/17/56/58/240_F_217565806_43ACZF66SkiLyvuqggryX2vZ5nVDuc0p.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #0f0;
+            font-family: monospace;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            color: #ff3333;
+            animation: glitch 0.3s infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hacker-box {
+            background-color: rgba(0, 0, 0, 0.85);
+            border: 2px solid #0f0;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 15px #0f0;
+            display: inline-block;
+            animation: shake 0.3s infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        .terminal-text, #result2 {
+            animation: glow 1.5s infinite;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body class="container text-center p-5">
+    <h1>⚠️ Hacker Inbound!</h1>
+    <div class="hacker-box">
+        <p class="terminal-text">
+            The system tried to run a suspicious command from an unknown source.  
+            The command triggered an error, and here’s what the system reported:
+        </p>
+        <p id="result2" class="text-warning fw-bold"></p>
+    </div>
+
+    <script>
+        try {
+            "GTA_VI_Free_Dowload"("System breach initiated... 🚨");
+        }
+        catch (hacker) {
+            document.getElementById("result2").innerHTML = hacker.message;
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
